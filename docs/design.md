@@ -3,11 +3,21 @@
 ## Goals
 
 1. **Mandatory privacy**: Every transaction hides sender, receiver, and amount by default (Monero-style).
-2. **Bitcoin-inspired economics**: Predictable emission, hard cap or long-tail emission, no premine preferred.
-3. **Decentralized**: Proof-of-work or other Sybil-resistant consensus with no trusted setup for the privacy primitives if possible.
+2. **Bitcoin-inspired economics**: Predictable emission, hard cap, no premine.
+3. **Decentralized**: **Proof-of-Work** consensus with no trusted setup for the privacy primitives if possible.
 4. **Educational / research focus** in this repository: document trade-offs clearly before any production code.
 
-## Core design choices (open for discussion)
+## Locked decisions
+
+| Topic            | Choice                                      | Document              |
+|------------------|---------------------------------------------|-----------------------|
+| Consensus        | Proof-of-Work                               | `docs/pow.md`         |
+| Recommended algo | RandomX (CPU-friendly)                      | `docs/pow.md`         |
+| Block time       | 120 seconds                                 | `docs/emission.md`    |
+| Emission         | 50 BITM → halvings every ~4 years, hard cap 210M | `docs/emission.md` |
+| Premine          | None                                        | `docs/emission.md`    |
+
+## Core design choices still open
 
 ### Privacy layer
 
@@ -23,12 +33,6 @@ Alternative lighter path (weaker privacy):
 - Confidential Transactions only (amounts hidden)
 - Silent payments / stealth addresses for receiver privacy
 - Optional CoinJoin-style or mix protocols for sender privacy
-
-### Consensus & monetary policy
-
-- Proof-of-work preferred for simplicity and decentralization (RandomX-style or other ASIC-resistant algorithm is an option).
-- Emission: Bitcoin-like halving schedule or smooth emission curve with a hard cap (to be decided in `emission.md`).
-- Block time target: 1–2 minutes is common for privacy coins; trade-off against orphan rate and confirmation speed.
 
 ### Address & wallet model
 
@@ -49,9 +53,9 @@ Alternative lighter path (weaker privacy):
 
 ## Next concrete steps for contributors
 
-1. Decide emission schedule and write `docs/emission.md`.
-2. Choose and document exact cryptographic primitives in `docs/cryptography.md`.
-3. Write a minimal formal or semi-formal transaction format specification under `spec/`.
+1. Choose and document exact cryptographic primitives in `docs/cryptography.md`.
+2. Write a minimal formal or semi-formal transaction format specification under `spec/`.
+3. Define exact block header and difficulty adjustment parameters.
 4. Only after the above: consider reference implementations of individual primitives or a testnet prototype under heavy review.
 
 ## Security posture
@@ -63,4 +67,4 @@ Any future consensus-critical code must be:
 - Tested extensively on testnets
 - Free of trusted setups where possible
 
-This repository starts as documentation and design only.
+This repository currently contains design documentation plus a small educational (transparent) PoW toy under `prototype/toy_pow/`.
