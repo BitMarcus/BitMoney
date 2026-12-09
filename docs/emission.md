@@ -1,40 +1,39 @@
-# Emission Schedule (Placeholder)
+# Emission Schedule — BitMoney (Proposed)
 
-This document is a placeholder for the monetary policy of BitMoney.
+**Consensus**: Proof-of-Work  
+**Premine**: None (fair launch)  
+**Founder / developer allocation**: 0%
 
-## Design goals
+## Parameters (proposed)
 
-- Predictable issuance
-- Prefer no premine / fair launch
-- Hard cap or very long tail that approaches a maximum supply
-- Compatible with the chosen consensus (PoW preferred)
+| Parameter              | Value                          | Rationale |
+|------------------------|--------------------------------|-----------|
+| Target block time      | 120 seconds (2 minutes)        | Faster confirmations than Bitcoin, still manageable orphan rate |
+| Initial block reward   | 50 BITM                        | Familiar starting point |
+| Halving interval       | 1 051 200 blocks (~4 years)    | 2 min * 1 051 200 ≈ 4 years |
+| Maximum supply         | 210 000 000 BITM               | 10× Bitcoin for more granular units |
+| Decimals               | 8                              | Compatible with common wallet conventions |
+| Tail emission          | None (hard cap)                | Pure scarcity preference |
 
-## Candidate models (to be decided)
+### Emission formula
 
-### Option A — Bitcoin-like halvings
+```
+reward(height) = 50 * (1/2)^floor(height / 1_051_200)
+```
 
-- Initial block reward R
-- Halving every N blocks (e.g. 210 000 or adjusted for block time)
-- Approximate hard cap = R * N * 2 (or calculated precisely)
+After the final halving that would reduce the reward below the smallest unit, the reward becomes 0 and the supply is capped.
 
-### Option B — Smooth emission / tail emission
+### Approximate supply over time
 
-- Continuous reduction of reward
-- Optional small perpetual tail emission for long-term security budget (controversial; many prefer pure hard cap)
+- Year 0–4:  ~105 120 000 BITM
+- Year 4–8:  ~52 560 000 BITM
+- Year 8–12: ~26 280 000 BITM
+- … approaching 210 000 000 BITM
 
-### Option C — Monero-inspired with hard cap
+## Implementation notes
 
-- Tail emission removed or capped
-- Fixed maximum supply chosen in advance
+- Reward is calculated deterministically from block height only.
+- Coinbase transaction must pay exactly the calculated reward (plus any fees) to a single output or according to the chosen privacy rules.
+- Difficulty adjustment should target the 120-second block time (see `docs/pow.md`).
 
-## Open parameters
-
-- Target block time
-- Initial reward
-- Halving / decay interval
-- Maximum supply
-- Whether any coins are reserved for development, airdrops, or founders (default recommendation: **zero**)
-
-## Next step
-
-Community / contributor discussion should produce a concrete schedule with numbers and a simple formula that can be implemented deterministically in consensus code.
+These numbers are a concrete starting proposal and can still be adjusted before any mainnet.
