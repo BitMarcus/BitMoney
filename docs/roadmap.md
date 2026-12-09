@@ -1,46 +1,35 @@
 # Roadmap (High Level)
 
-This is an aspirational research roadmap. Dates are not commitments.
-
-## Phase 0 — Design & documentation (current)
+## Phase 0 — Design & documentation (largely complete)
 
 - [x] Public repository created
-- [x] High-level vision and disclaimers
-- [x] Consensus decision: **Proof-of-Work**
-- [x] Proposed emission schedule (see `docs/emission.md`)
-- [x] PoW design notes (see `docs/pow.md`)
-- [x] Educational transparent PoW toy prototype (`prototype/toy_pow/`)
-- [ ] Concrete cryptographic primitive choices for privacy (ring signatures / membership proofs, stealth addresses, range proofs)
-- [ ] Transaction format specification (draft)
-- [ ] Threat model and security goals document
+- [x] High-level vision and strong disclaimers
+- [x] Consensus: Proof-of-Work
+- [x] Emission schedule proposed (50 BITM → 210 M hard cap)
+- [x] PoW design notes (RandomX recommended)
+- [x] Educational transparent PoW toy
+- [x] Practical guide: how to create a real chain by forking Monero (`docs/getting-to-reality.md`)
 
-## Phase 1 — Specification & review
+## Phase 1 — Private implementation (owner / contributors)
 
-- Formal or semi-formal protocol specification
-- Lock PoW algorithm (RandomX recommended)
-- Independent cryptographic review of the design (before production code)
-- Test vectors for all core primitives
+This phase happens **outside** this documentation repository, in a private or public fork of Monero:
 
-## Phase 2 — Prototype / testnet (only after Phase 1)
+- [ ] Clone Monero and change network magic, ports, address prefixes, genesis, seeds
+- [ ] Implement the BitMoney emission curve
+- [ ] Build and run a private testnet with multiple nodes
+- [ ] Verify private transactions, mining, and supply schedule
+- [ ] Document every consensus change back into this repo’s `docs/` or `spec/`
 
-- Minimal consensus-critical implementation of privacy primitives + PoW validation
-- Reference node that can run a private testnet
-- Basic wallet (CLI) that can create and receive private transactions
-- Multiple independent audits of the critical code paths
+## Phase 2 — Review & public testnet
 
-## Phase 3 — Public testnet & iteration
+- [ ] Independent review / audit of the modifications
+- [ ] Public testnet with explorers and basic wallets
+- [ ] Longer run-time, performance and privacy testing
 
-- Longer-running public testnet
-- Performance measurements (verification time, proof sizes, bandwidth, mining)
-- Wallet UX improvements, explorers, mining software
-- Additional audits and bug bounty if resources allow
+## Phase 3 — Mainnet consideration
 
-## Phase 4 — Mainnet consideration
-
-Only after extensive real-world testing, multiple audits, and clear community understanding of the remaining risks. Many projects never responsibly reach this stage.
+Only after audits, sustained public testnet operation, and clear understanding of remaining risks. Many projects never responsibly reach this stage.
 
 ---
 
-**Reminder**: Skipping straight to “working code” without the design and review phases is how insecure cryptocurrencies are created. This repository prioritizes the correct order.
-
-The educational toy in `prototype/toy_pow/` demonstrates only the *idea* of Proof-of-Work. It is intentionally not a privacy coin and not a real network.
+**Reality check**: This repository will never contain a finished, audited, mainnet-ready currency by itself. The path to a real working chain is the Monero fork process described in `docs/getting-to-reality.md`.
