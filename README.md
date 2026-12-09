@@ -16,29 +16,25 @@ Bitcoin-inspired monetary policy + Monero-style mandatory transaction privacy + 
 | Block time target  | 120 seconds                                   |
 | Emission           | 50 BITM initial, halving ~every 4 years, hard cap 210 000 000 BITM |
 | Premine            | None                                          |
-| Privacy            | Mandatory (Monero-style) — design still in progress |
+| Privacy            | Mandatory (Monero-style)                      |
+| Implementation path| **Fork Monero** (see below)                   |
 
-See `docs/emission.md` and `docs/pow.md` for details.
+## How to actually make it real
 
-## Vision
+A secure privacy coin is not created by generating a few files in a repository.  
+The practical route is documented here:
 
-- **Name / Ticker**: BitMoney / BITM
-- **Goal**: Combine a Bitcoin-like fixed-supply, predictable emission model with **mandatory** privacy (sender, receiver, and amount hidden by default), secured by Proof-of-Work.
-- **Cryptography note**: True Monero-level privacy requires different primitives (ring signatures / CLSAG or successors, stealth addresses, Pedersen commitments + range proofs) than Bitcoin’s secp256k1 + transparent UTXOs. This project prioritizes privacy features while documenting the trade-offs.
+**→ [`docs/getting-to-reality.md`](docs/getting-to-reality.md)**
 
-## Why full privacy + PoW is hard
+Summary of that guide:
 
-| Component              | Bitcoin                          | Monero-style privacy                     | Implication for a hybrid |
-|------------------------|----------------------------------|------------------------------------------|--------------------------|
-| Transaction model      | Transparent UTXO                 | Stealth outputs + rings + key images     | Major consensus change   |
-| Amounts                | Plaintext                        | Confidential (RingCT)                    | New commitment scheme    |
-| Sender privacy         | None                             | Linkable ring signatures                 | New signature scheme     |
-| Receiver privacy       | Address reuse visible            | One-time stealth addresses               | New address derivation   |
-| Curve                  | secp256k1                        | Primarily ed25519                        | Crypto library changes   |
-| Validation rules       | Simple script + signatures       | Complex ring + range proof verification  | Heavy performance cost   |
-| Consensus              | SHA-256d PoW                     | RandomX PoW                              | Algorithm choice         |
+1. Fork the official Monero codebase (it already has the privacy + RandomX PoW you want).
+2. Change network magic, ports, address prefixes, genesis, seed nodes, and branding so it is a separate chain.
+3. Adjust the emission curve to the BitMoney schedule (50 BITM → 210 M hard cap, no premine).
+4. Run a private testnet, then a public testnet.
+5. Obtain multiple independent audits before any mainnet that holds real value.
 
-Simply forking Bitcoin Core and renaming things does **not** give Monero-like privacy.
+This repository exists to capture the *design decisions* and to give a clear, honest path. It does not contain a finished daemon or wallet.
 
 ## Repository contents
 
@@ -47,11 +43,12 @@ BitMoney/
 ├── docs/
 │   ├── design.md
 │   ├── cryptography.md
-│   ├── emission.md          ← concrete schedule
-│   ├── pow.md               ← Proof-of-Work design
+│   ├── emission.md
+│   ├── pow.md
+│   ├── getting-to-reality.md   ← practical implementation guide
 │   └── roadmap.md
 ├── prototype/
-│   └── toy_pow/             ← educational SHA-256 PoW demo (transparent, no privacy)
+│   └── toy_pow/               ← educational transparent PoW demo only
 ├── DISCLAIMER.md
 ├── LICENSE
 └── README.md
@@ -59,43 +56,31 @@ BitMoney/
 
 ### Educational prototype
 
-`prototype/toy_pow/` contains a tiny Python script that mines a few blocks with SHA-256 Proof-of-Work.  
-It exists only to illustrate the *idea* of mining. It has **no privacy**, **no networking**, and **no real value**. Run it with:
+`prototype/toy_pow/` is a tiny Python script that demonstrates the *idea* of Proof-of-Work mining. It has no privacy and no network. It is not BitMoney.
 
 ```bash
 python3 prototype/toy_pow/blockchain.py
 ```
 
-## Realistic development path
+## Vision (short)
 
-1. **Design & specification** (current phase) — lock emission, PoW algorithm, privacy primitives, transaction format.
-2. **Independent design review** by people experienced in the relevant cryptography.
-3. **Prototype / private testnet** of the consensus-critical code.
-4. **Multiple professional audits**.
-5. **Public testnet** and only then any discussion of mainnet.
-
-The most practical route for strong mandatory privacy remains starting from the Monero codebase (or its research successors) and adapting the emission + branding + network parameters, while keeping the privacy stack.
-
-## Getting involved
-
-Open issues for discussion of emission numbers, PoW algorithm choice, privacy primitive selection, or specification details.  
-Pull requests that improve documentation or carefully reviewed reference code are welcome.
-
-**Do not** treat any code in this repository as ready for mainnet use without independent professional audits.
+- Name / Ticker: BitMoney / BITM
+- Mandatory privacy (sender, receiver, amount hidden)
+- Proof-of-Work, fair launch, hard-capped supply
+- No claim of being production-ready until audits exist
 
 ## Legal & ethical note
 
-Privacy-preserving cryptocurrencies face regulatory scrutiny in many jurisdictions. Anyone building or operating such a system should understand the legal environment in relevant countries.
+Privacy-preserving cryptocurrencies face regulatory scrutiny in many jurisdictions. Anyone building or operating such a system is solely responsible for compliance and for the security of funds.
 
 ## Links
 
+- [Monero](https://github.com/monero-project/monero) — recommended starting codebase
 - [Bitcoin Core](https://github.com/bitcoin/bitcoin)
-- [Monero](https://github.com/monero-project/monero)
 - [Elements Project](https://github.com/ElementsProject/elements)
-- Research on RingCT, Bulletproofs, CLSAG, FCMP++, Seraphis, RandomX, etc.
 
 ---
 
-**Status**: Design + educational PoW prototype  
+**Status**: Design decisions + practical fork guide + educational toy  
 **Created**: 2026-12-09  
 **Owner**: [Marcus-Apostol](https://github.com/Marcus-Apostol)
