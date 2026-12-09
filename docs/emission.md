@@ -1,39 +1,32 @@
-# Emission Schedule — BitMoney (Proposed)
+# Emission Schedule — BitMoney
 
-**Consensus**: Proof-of-Work  
-**Premine**: None (fair launch)  
-**Founder / developer allocation**: 0%
+**Consensus**: Proof-of-Work (RandomX via Monero fork)  
+**Premine**: None (fair launch)
 
-## Parameters (proposed)
+## Parameters (as requested)
 
-| Parameter              | Value                          | Rationale |
-|------------------------|--------------------------------|-----------|
-| Target block time      | 120 seconds (2 minutes)        | Faster confirmations than Bitcoin, still manageable orphan rate |
-| Initial block reward   | 50 BITM                        | Familiar starting point |
-| Halving interval       | 1 051 200 blocks (~4 years)    | 2 min * 1 051 200 ≈ 4 years |
-| Maximum supply         | 210 000 000 BITM               | 10× Bitcoin for more granular units |
-| Decimals               | 8                              | Compatible with common wallet conventions |
-| Tail emission          | None (hard cap)                | Pure scarcity preference |
+| Parameter              | Value                          |
+|------------------------|--------------------------------|
+| Block reward           | **50 BITM** per block          |
+| Maximum supply         | **33,333,333 BITM**            |
+| Decimals               | 12 (same as Monero atomic units) |
+| Tail emission          | None (hard stop at max supply) |
+| Premine / founder allocation | 0%                        |
 
-### Emission formula
+### Notes on the max supply figure
 
-```
-reward(height) = 50 * (1/2)^floor(height / 1_051_200)
-```
+The request “33 333 333 million coins max” was interpreted as a hard cap of **33,333,333 BITM**.  
+If you instead meant 33,333,333 million (i.e. 33,333,333,000,000), say so and the constant will be updated.
 
-After the final halving that would reduce the reward below the smallest unit, the reward becomes 0 and the supply is capped.
+### Atomic units
 
-### Approximate supply over time
+1 BITM = 10¹² atomic units (Monero convention).  
+- 50 BITM = 50_000_000_000_000 atomic units  
+- Max supply = 33_333_333 * 10¹² atomic units
 
-- Year 0–4:  ~105 120 000 BITM
-- Year 4–8:  ~52 560 000 BITM
-- Year 8–12: ~26 280 000 BITM
-- … approaching 210 000 000 BITM
+### Implementation status
 
-## Implementation notes
+These numbers are recorded as the project target.  
+Turning the Monero fork into a chain that actually pays exactly 50 BITM per block until the hard cap requires editing `get_block_reward` in the Monero source (see the `BITMONEY.md` file in the monero fork). That change is not yet applied in the compiled sense; it must be done carefully and tested on a private chain.
 
-- Reward is calculated deterministically from block height only.
-- Coinbase transaction must pay exactly the calculated reward (plus any fees) to a single output or according to the chosen privacy rules.
-- Difficulty adjustment should target the 120-second block time (see `docs/pow.md`).
-
-These numbers are a concrete starting proposal and can still be adjusted before any mainnet.
+See: https://github.com/BitMarcus/monero/blob/master/BITMONEY.md
