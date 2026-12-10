@@ -82,5 +82,5 @@ Privacy-preserving cryptocurrencies face regulatory scrutiny in many jurisdictio
 ---
 
 **Status**: Design decisions + practical fork guide + educational toy  
-**Created**: 2026-12-09  
-**Owner**: [Marcus-Apostol](https://github.com/Marcus-Apostol)
+**Updated**: 2026-12-10  
+**Owner**: [BitMarcus](https://github.com/BitMarcus)
